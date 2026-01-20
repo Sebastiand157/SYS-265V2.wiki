@@ -126,8 +126,7 @@ Login information provided above in the beginning of this page
 
 Should look like this:
 
-<img width="1265" height="829" alt="e1" src="https://github.com/user-attachments/assets/594c22fe-258f-47fd-b3b0-c0d9065dd784" />
-
+<img width="825" height="605" alt="e2" src="https://github.com/user-attachments/assets/4303bc31-8a43-4266-9a4e-e195b427bc5e" />
 
 ### You should now have internet access!
 
@@ -150,22 +149,11 @@ Network Settings
 
 3. Computer Name:  ad01-yourname
 
-Afterwards it should look like this:
-
-![image](https://github.com/user-attachments/assets/67ad48aa-fa3f-49f7-af0b-f85508d36749)
-
-
 ### Installing AD on Server Core.
 
 In previous courses, you have relied on the GUI to install AD.  This time, we will use powershell.
 
 On AD01, invoke Powershell and use the CLI to install Active Directory and create a new Forest with a Domain Name of yourfirstname.local (not hermione.local…)
-
-![image](https://github.com/user-attachments/assets/dec35d6b-1a76-4a66-8a7d-34a0559a946c)
-
-Install the Forest with the following command:
-
-![image](https://github.com/user-attachments/assets/fe25cab9-0d71-4a11-8b9d-b3e44787104d)
 
 Read through the install prompts, and it will take some moments & of course an auto reboot.
 
