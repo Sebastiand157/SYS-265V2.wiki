@@ -189,7 +189,8 @@ Using Server Manager on mgmt01, add ad01 to the list of managed servers.
 * Create an A record and PTR record for fw01-yourname
 * Manually add the PTR records for ad01 and mgmt01. Your PTR records should look similar to this: (I just used this one as an example)
 
-![image](https://github.com/user-attachments/assets/da590856-a760-42aa-908e-c2685ea5a85a)
+<img width="611" height="206" alt="adds" src="https://github.com/user-attachments/assets/9a47d590-a411-4e3e-ba79-4b0d968ee629" />
+
 
 On MGMT01, logout and then re-login as your -adm@yourdomain account
 
