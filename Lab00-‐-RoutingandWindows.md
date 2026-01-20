@@ -27,8 +27,8 @@ Notes: (PLEASE MAKE SURE YOU DO THIS, AND THEN SNAPSHOT BEFORE STARTING!)
 
 
 ## Default passwords
-* Rocky VM:  root/Ch@mpl@1n!22
-* Ubuntu VM:  ubuntu/Ch@mpl@1n!22
+* Rocky VM:  root/Ch@mpl@1n!25
+* Ubuntu VM:  ubuntu/Ch@mpl@1n!25
 * pfsense: admin/pfsense
 
 
@@ -47,15 +47,15 @@ Our interfaces should be assigned in the same order as they appeared in our VMWa
 To double check & match network interface addresses, first find out the MAC addresses of the FW01’s network interfaces:  
 ### 1. Select 1 to reassign Network Interfaces and follow the following steps:
 
-For due diligence, double check the MAC addresses to match what vSphere displays above. In this example, we cabled the WAN network adapter on 00:50:56:B3:65:C0 in vSphere, which matches em0 in PfSense. This is good as it means we cabled it correctly and PfSense sees the Network Adapter we want to use for WAN connectivity. The similar principle of matching MAC addresses applies to the LAN network adapter and its MAC address displaying in PfSense for em1. If these MAC addresses do not match, then effectively you have miscabled the VM, and thus no network connectivity until that is resolved.
+For due diligence, double check the MAC addresses to match what Proxmox. You can verify by making sure that vtnet0 matches the MAC address of the WAN since that is what we set it as.
 2. Do not configure VLANs now
-3. The WAN interface name should be changed to em0
-4. The LAN interface name should be changed to em1
+3. The WAN interface name should be changed to vtnet0
+4. The LAN interface name should be changed to vtnet1
 5. If prompted for an optional interface, just select <ENTER>
 If successful, your interfaces should look like this:
 When prompted to proceed, do so.
 ### Step 2: Set interface IP address
-The first interface em0 will be assigned to an WAN address that is documented in the course Network Assignments in Canvas. This interface represents the outside of your network.  Make sure to use your assigned IP address instead of the instructor IP address shown in the following screenshots.
+The first interface vtnet0 will be assigned to an WAN address that is documented in the course Network Assignments in Canvas. This interface represents the outside of your network.  Make sure to use your assigned IP address instead of the instructor IP address shown in the following screenshots.
 1. Select 2 to Set interface IP Address
 2. Select 1 again to pick the WAN interface
 3. Do not use DHCP for the WAN IPv4 address
@@ -147,7 +147,7 @@ Network Settings
 
 	* Preferred DNS: 10.0.5.2
 
-3. Computer Name:  ad01-yourname
+3. Computer Name:  ad01-yourname (for me ad01-seb)
 
 ### Installing AD on Server Core.
 
@@ -156,11 +156,6 @@ In previous courses, you have relied on the GUI to install AD.  This time, we wi
 On AD01, invoke Powershell and use the CLI to install Active Directory and create a new Forest with a Domain Name of yourfirstname.local (not hermione.local…)
 
 Read through the install prompts, and it will take some moments & of course an auto reboot.
-
-When complete, you should be able to show that you are the Domain Admin account of yourname.local, and NOT the Local Admin Pre-AD account (this Local Admin account is suppressed on Domain Controllers, but not on Member Servers or Clients):
-
-![image](https://github.com/user-attachments/assets/5603a022-6478-4a1d-897c-760a1155d87e)
-
 
 ## Configure MGMT01
 
@@ -177,8 +172,7 @@ After rebooting mgmt01, make sure you login to the domain, and not the local hos
 
 On MGMT01, figure out how to Install the following features on mgmt01:
 
-![image](https://github.com/user-attachments/assets/9ef37c85-b16d-4bc1-9ddc-639a86f8f393)
-
+<img width="384" height="294" alt="de22" src="https://github.com/user-attachments/assets/74c0a0a7-d65b-4f0f-9049-536465d6c2f1" />
 
 Using Server Manager on mgmt01, add ad01 to the list of managed servers.
 
@@ -193,8 +187,7 @@ Using Server Manager on mgmt01, add ad01 to the list of managed servers.
 
 * Create a Reverse Lookup Zone for the 10.0.5 network
 * Create an A record and PTR record for fw01-yourname
-* Manually add the PTR records for ad01 and mgmt01. Your PTR records should look similar to this:
-
+* Manually add the PTR records for ad01 and mgmt01. Your PTR records should look similar to this: (I just used this one as an example)
 
 ![image](https://github.com/user-attachments/assets/da590856-a760-42aa-908e-c2685ea5a85a)
 
@@ -208,23 +201,27 @@ Once all of this is done have WKS01 join the domain
 
 Deliverable 1: Invoke powershell on mgmt01 and query the active directory for your three Windows computers:
 
-![image](https://github.com/user-attachments/assets/a2bc5294-8faf-4170-9004-3cd4ae4b2ec7)
+<img width="495" height="593" alt="sub1" src="https://github.com/user-attachments/assets/0bcb2c72-efe8-4d68-b31a-d02ccdc0816f" />
 
 Deliverable 2: Enumerate your two named Domain Users (adjust filter for your name)
 
-![image](https://github.com/user-attachments/assets/7339a268-112f-412d-a21f-0b59c2390948)
+<img width="620" height="365" alt="sub2" src="https://github.com/user-attachments/assets/117510ba-5209-4e9c-8c2d-3e75f883f2ab" />
+
 
 Deliverable 3: Print your DNS Server address and DNS A Records
 
-![image](https://github.com/user-attachments/assets/2544b07a-9494-47c4-93eb-9ceb31b490f6)
+<img width="618" height="302" alt="sub3" src="https://github.com/user-attachments/assets/b9623bb2-74f9-4d08-9ab8-60142553d0ac" />
+
 
 Deliverable 4: Check the first 3 hops of your route.  Your network route should go through fw01's LAN interface(10.0.5.2) to the WAN default gateway 10.0.17.2 and then out through the CYBER.LOCAL default gateway on the 192.168.4.0/24 Network.  You can use the powershell or the traditional tracert method.  Provide a screenshot.
 
-![image](https://github.com/user-attachments/assets/6e3019cd-dd0e-4efa-9605-d1f451d87dbb)
+<img width="594" height="344" alt="sub4" src="https://github.com/user-attachments/assets/9b8f03a6-e7c9-4c7c-ab64-4eaef3837fab" />
+
 
 Deliverable 5: Deliverable 3 asked for A records.  Figure out how to enumerate all the PTR records.  Provide the command and the output PTR records.  Here's what the output should look like:
 
-![image](https://github.com/user-attachments/assets/812ca35d-5e65-43ec-9ebd-953816eea04a)
+<img width="624" height="162" alt="sub5" src="https://github.com/user-attachments/assets/3b61a49b-9405-4f52-bf57-243372f83701" />
+
 
 
 # TroubleShooting Steps:
