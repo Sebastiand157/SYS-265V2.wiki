@@ -98,12 +98,11 @@ Figure out how to adjust wks01's VMWare Network Configuration such that it is on
 The Windows 11 desktop system (wks01) will display the champuser username which uses its default password (in Canvas). You will need to set up a new local administrator account, which you will use for the rest of the term.
 Here are [specific instructions](https://docs.google.com/document/d/1mnjUIZ1UqK6Klw2ZKlOs8Gf7nMETFqud6lb-eIyD2HE/edit?usp=sharing) on how to add a new local administrative user.
 
-![image](https://github.com/user-attachments/assets/03b973aa-e5c7-4d54-96e1-c0fda402d304)
-
+<img width="476" height="215" alt="d1" src="https://github.com/user-attachments/assets/8e8765c7-4b1e-4d19-bb32-e3f1d212af96" />
 
 Make sure you have the following network configuration items taken care of following installation:
 
-![image](https://github.com/user-attachments/assets/6b1a5235-e352-42ca-97a6-e418bfcedeb1)
+<img width="352" height="405" alt="d2" src="https://github.com/user-attachments/assets/11cedac1-1881-4c2a-bfde-1bbe2fb278bd" />
 
 ### fw01 gui configuration
 You may have noticed that your Windows 11 system is not connected to the internet, so we will need to adjust our firewall (fw01) to make this happen.  Navigate to fw01's IP LAN IP address (bypass any certificate warning).
@@ -112,8 +111,7 @@ Note: If you are not able to access this page then you have an issue that you mu
 
 The page should look like this:
 
-![image](https://github.com/user-attachments/assets/6665fdd1-0f0b-48d1-9441-29d02fcf6f50)
-
+<img width="590" height="499" alt="d3" src="https://github.com/user-attachments/assets/4cc3cead-79c4-4048-9525-423ef0051682" />
 
 Login information provided above in the beginning of this page
 
