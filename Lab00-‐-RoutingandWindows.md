@@ -126,7 +126,8 @@ Login information provided above in the beginning of this page
 
 Should look like this:
 
-![image](https://github.com/user-attachments/assets/fde4b903-3a40-4501-a8fb-3800ad1baab8)
+<img width="1265" height="829" alt="e1" src="https://github.com/user-attachments/assets/594c22fe-258f-47fd-b3b0-c0d9065dd784" />
+
 
 ### You should now have internet access!
 
