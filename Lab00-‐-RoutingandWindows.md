@@ -211,7 +211,8 @@ Deliverable 2: Enumerate your two named Domain Users (adjust filter for your nam
 
 Deliverable 3: Print your DNS Server address and DNS A Records
 
-<img width="618" height="302" alt="sub3" src="https://github.com/user-attachments/assets/b9623bb2-74f9-4d08-9ab8-60142553d0ac" />
+
+<img width="1472" height="704" alt="dot1" src="https://github.com/user-attachments/assets/cea6487e-5532-4924-978b-b87171f3b811" />
 
 
 Deliverable 4: Check the first 3 hops of your route.  Your network route should go through fw01's LAN interface(10.0.5.2) to the WAN default gateway 10.0.17.2 and then out through the CYBER.LOCAL default gateway on the 192.168.4.0/24 Network.  You can use the powershell or the traditional tracert method.  Provide a screenshot.
