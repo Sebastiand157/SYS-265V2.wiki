@@ -98,11 +98,6 @@ Figure out how to adjust wks01's VMWare Network Configuration such that it is on
 The Windows 11 desktop system (wks01) will display the champuser username which uses its default password (in Canvas). You will need to set up a new local administrator account, which you will use for the rest of the term.
 Here are [specific instructions](https://docs.google.com/document/d/1mnjUIZ1UqK6Klw2ZKlOs8Gf7nMETFqud6lb-eIyD2HE/edit?usp=sharing) on how to add a new local administrative user.
 
-Proof the local admin account is working:
-
-![image](https://github.com/user-attachments/assets/3166e982-5db5-4081-95b5-6edd792cee95)
-
-
 ![image](https://github.com/user-attachments/assets/03b973aa-e5c7-4d54-96e1-c0fda402d304)
 
 
